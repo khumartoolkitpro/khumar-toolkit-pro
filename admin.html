@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -320,9 +319,11 @@ const firebaseConfig={apiKey:"AIzaSyBC88KkdzDcQ2OBhKjgDpAwf91whbTGuRw",authDomai
 if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
 const db=firebase.database();
 const auth=firebase.auth();
-const appCheck=firebase.appCheck();
-appCheck.activate('6Le_9k4uAAAAAOvfhii_quRn1Y1o61mIOoAlUdDl', true);
-
+const appCheck = firebase.appCheck();
+appCheck.activate(
+  new firebase.appCheck.ReCaptchaEnterpriseProvider('6Le_9k4uAAAAAOvfhii_quRn1Y1o6ImIOoAlUdDI'),
+  true
+);
 // ✅ FINAL ADMIN UID
 const ADMIN_UIDS = ['wHdhjQnIpkeer1VVBt1T3o141Wu2'];
 
