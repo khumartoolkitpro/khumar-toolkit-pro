@@ -338,8 +338,11 @@ const firebaseConfig={apiKey:"AIzaSyBC88KkdzDcQ2OBhKjgDpAwf91whbTGuRw",authDomai
 if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
 const db=firebase.database();
 const auth=firebase.auth();
-const appCheck=firebase.appCheck();
-appCheck.activate('6Le_9k4uAAAAAOvfhii_quRn1Y1o61mIOoAlUdDl', true);
+const appCheck = firebase.appCheck();
+appCheck.activate(
+  new firebase.appCheck.ReCaptchaEnterpriseProvider('6Le_9k4uAAAAAOvfhii_quRn1Y1o6ImIOoAlUdDI'),
+  true
+);
 
 // ============ SECURITY HELPERS ============
 function esc(s){
